@@ -7,6 +7,19 @@ const transactions = [
   { type: 'Interest', amount: '99.60', date: '2026-12-01' },
 ];
 
+const balance = document.querySelector('#portfolio-balance');
+const balanceToggle = document.querySelector('.balance-toggle');
+const balanceIcon = balanceToggle.querySelector('use');
+const visibleBalance = balance.textContent;
+let balanceHidden = false;
+
+balanceToggle.addEventListener('click', () => {
+  balanceHidden = !balanceHidden;
+  balance.textContent = balanceHidden ? 'UGX •••,•••.••' : visibleBalance;
+  balanceToggle.setAttribute('aria-label', balanceHidden ? 'Show balance' : 'Hide balance');
+  balanceIcon.setAttribute('href', balanceHidden ? '#i-eye-off' : '#i-eye');
+});
+
 const transactionTemplate = document.querySelector('#transaction');
 document.querySelectorAll('[data-transactions]').forEach((list) => {
   const visibleTransactions = list.dataset.transactions === 'home'

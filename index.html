@@ -29,6 +29,7 @@
       <button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon"><use href="#i-menu"/></svg></button>
       <a class="icon-button fund-back" href="#home" aria-label="Back to Home" hidden><svg class="icon"><use href="#i-next"/></svg></a>
       <span class="fund-title" hidden>Product</span>
+      <span class="brand-logo"><img src="omig-logo.webp" width="249" height="286" alt="OMIG Wealth"></span>
       <nav id="menu" class="menu-panel" aria-label="Menu" hidden>
         <a href="#home">Home</a><a href="#products">Products</a><a href="#profile">Profile</a>
       </nav>
@@ -40,8 +41,8 @@
       <section class="card portfolio" aria-label="My Portfolio">
         <p class="subtle">My Portfolio</p>
         <div class="balance-row">
-          <div><p class="green balance-label">Your Balance</p><p class="balance">UGX 200,597.62</p></div>
-          <svg class="icon"><use href="#i-eye"/></svg>
+          <div><p class="green balance-label">Your Balance</p><p class="balance" id="portfolio-balance" aria-live="polite">UGX 200,597.62</p></div>
+          <button class="icon-button balance-toggle" type="button" aria-label="Hide balance" aria-controls="portfolio-balance"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
         </div>
       </section>
 

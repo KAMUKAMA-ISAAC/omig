@@ -37,15 +37,19 @@ p, h1, h2, dl, dd { margin: 0; }
 .menu-panel a:hover { background: #e6f2e3; }
 .fund-back .icon { transform: rotate(180deg); }
 .fund-title { position: absolute; inset: auto 52px 21px; text-align: center; font-size: 14px; font-weight: 700; }
+.brand-logo { position: relative; flex: none; width: 44px; height: 44px; margin-inline-start: auto; overflow: hidden; border-radius: 26%; }
+.brand-logo img { position: absolute; top: -3.65%; left: -16.06%; display: block; width: 129.02%; height: auto; }
 body[data-view="fund"], body[data-view="fund"] .topbar { background: #fbf5fc; }
 body[data-view="fund"] .main-content { padding-bottom: 16px; }
 
 .main-content { padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px); }
 .home-page { padding: 5px 10px 12px; }
 .portfolio { margin-inline: 4px; min-height: 114px; border-radius: 14px; padding: 17px 17px 18px; box-shadow: 0 1px 2px #0004; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; }
-.balance-row { display: flex; justify-content: space-between; align-items: end; }
+.balance-row { display: flex; justify-content: space-between; align-items: end; gap: 8px; }
 .balance-label { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
 .balance { font-size: 16px; font-weight: 700; }
+.balance-toggle { flex: none; margin: 0 -8px -8px 0; border-radius: 50%; }
+.balance-toggle:hover { background: #f0f6ee; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
 .section-heading h1, .section-heading h2, .profile-page h1, .profile-page h2 { font-size: 12px; }
 .section-heading a { color: var(--green); font-size: 11px; font-weight: 600; }
