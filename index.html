@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Omig Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 11.5 12 2l11 9.5h-3v9h-5.5v-6h-5v6H4v-9z"/></symbol>
+    <symbol id="i-products" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 7V5a5 5 0 0 1 10 0v2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm2 0h6V5a3 3 0 0 0-6 0zm0 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2m6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.3"/><path d="M4 20v-1c0-5 16-5 16 0v1z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c4.5-8.5 15.5-8.5 20 0-4.5 8.5-15.5 8.5-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 6c5.4-1.3 10.6 1.4 13 6a16 16 0 0 1-3 3.5m-3 2.3C10.5 20 4.8 17.6 2 12a15 15 0 0 1 4-4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 48 48"><rect x="10" y="16" width="35" height="25" rx="4"/><path d="M10 36 4 19c-.7-2 .2-4 2.3-4.8L34 3.8c2-.7 4 .3 4.8 2.4L43 16M11 23h33M15 30h9m-9 5h6m11-5h7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7m-7-7h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-transaction" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 3v4h8v2h-8v4L9 8zm-4 8v4H2v2h8v4l5-5z"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <span class="demo-label">DEMO</span>
+      <button class="icon-button menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <a class="icon-button fund-back" href="#home" aria-label="Back to Home" hidden><svg class="icon"><use href="#i-next"/></svg></a>
+      <span class="fund-title" hidden>Product</span>
+      <nav id="menu" class="menu-panel" aria-label="Menu" hidden>
+        <a href="#home">Home</a><a href="#products">Products</a><a href="#profile">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame main-content" id="main">
+    <section class="page home-page" data-page="home" aria-label="Home">
+      <section class="card portfolio" aria-label="My Portfolio">
+        <p class="subtle">My Portfolio</p>
+        <div class="balance-row">
+          <div><p class="green balance-label">Your Balance</p><p class="balance">UGX 200,597.62</p></div>
+          <svg class="icon"><use href="#i-eye"/></svg>
+        </div>
+      </section>
+
+      <section class="investments" aria-labelledby="investments-heading">
+        <div class="section-heading">
+          <h1 id="investments-heading">Investments</h1>
+          <a href="#fund">View all</a>
+        </div>
+        <a class="card investment-card" href="#fund">
+          <svg class="icon wallet-icon"><use href="#i-wallet"/></svg>
+          <svg class="icon investment-arrow"><use href="#i-next"/></svg>
+          <span class="green masked-total">Total : ******* <svg class="icon"><use href="#i-eye-off"/></svg></span>
+          <strong>UMBRELLA TRUST FUND</strong>
+          <span class="subtle account">Account : 00000-DEMO001</span>
+        </a>
+      </section>
+
+      <button class="transact" type="button">Transact <svg class="icon"><use href="#i-plus"/></svg></button>
+
+      <section class="transactions" aria-labelledby="transactions-heading">
+        <div class="section-heading">
+          <h2 id="transactions-heading">Transactions</h2>
+          <a href="#transactions">View all</a>
+        </div>
+        <ul class="card transaction-list" data-transactions="home"></ul>
+      </section>
+    </section>
+
+    <section class="page fund-page" data-page="fund" aria-labelledby="fund-heading" hidden>
+      <section class="card chart-card">
+        <h1 id="fund-heading">UMBRELLA TRUST FUND</h1>
+        <p class="green fund-total">Total : UGX 200,597.61</p>
+        <p class="subtle account">Account : 00000-DEMO001</p>
+        <canvas id="performance" role="img" aria-label="Umbrella Trust Fund sample performance area chart from late November through early December."></canvas>
+      </section>
+      <button class="fund-action statement-action" type="button">Download Statement</button>
+      <div class="fund-actions">
+        <button class="fund-action deposit-action" type="button">Deposit <svg class="icon"><use href="#i-plus"/></svg></button>
+        <button class="fund-action withdraw-action" type="button">Withdraw <svg class="icon"><use href="#i-minus"/></svg></button>
+      </div>
+      <section class="fund-history" aria-labelledby="fund-history-heading">
+        <h2 id="fund-history-heading">Transaction History</h2>
+        <ul class="card transaction-list" data-transactions="all"></ul>
+      </section>
+    </section>
+
+    <section class="page details-page" data-page="transactions" aria-labelledby="all-transactions-heading" hidden>
+      <a class="back-link" href="#home"><svg class="icon"><use href="#i-back"/></svg> Home</a>
+      <h1 id="all-transactions-heading">Transactions</h1>
+      <ul class="card transaction-list" data-transactions="all"></ul>
+    </section>
+
+    <section class="page products-page" data-page="products" aria-label="Products" hidden>
+      <div class="product-grid">
+        <button class="card product-card" type="button"><svg class="icon wallet-icon"><use href="#i-wallet"/></svg><svg class="icon product-arrow"><use href="#i-next"/></svg><strong>UMBRELLA TRUST FUND</strong><span class="subtle">The fund seeks to maximize current income with preservation of capital</span></button>
+        <button class="card product-card" type="button"><svg class="icon wallet-icon"><use href="#i-wallet"/></svg><svg class="icon product-arrow"><use href="#i-next"/></svg><strong>MONEY MARKET FUND</strong><span class="subtle">The fund invests in interest bearing short term securities</span></button>
+        <button class="card product-card" type="button"><svg class="icon wallet-icon"><use href="#i-wallet"/></svg><svg class="icon product-arrow"><use href="#i-next"/></svg><strong>BALANCED FUND</strong><span class="subtle">The Fund aims to achieve a diversified portfolio by asset class, sector, and region to ensure a medium risk level over the medium to long term</span></button>
+        <button class="card product-card" type="button"><svg class="icon wallet-icon"><use href="#i-wallet"/></svg><svg class="icon product-arrow"><use href="#i-next"/></svg><strong>DOLLAR FUND</strong><span class="subtle">Fund invests in Dollar denominated fixed income securities</span></button>
+      </div>
+    </section>
+
+    <section class="page profile-page" data-page="profile" aria-label="Profile" hidden>
+      <section aria-labelledby="personal-heading">
+        <h1 id="personal-heading">Personal Information</h1>
+        <dl class="card profile-card">
+          <div><dt>Full Name</dt><dd>DEMO ACCOUNT HOLDER</dd></div>
+          <div><dt>Email</dt><dd>holder@example.com</dd></div>
+          <div><dt>Phone Number</dt><dd>256700000001</dd></div>
+          <div><dt>Reference Number</dt><dd>DEMO001</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="kin-heading">
+        <h2 id="kin-heading">Next of Kin</h2>
+        <dl class="card profile-card">
+          <div><dt>Full Name</dt><dd>DEMO CONTACT</dd></div>
+          <div><dt>Email</dt><dd>contact@example.com</dd></div>
+          <div><dt>Phone Number</dt><dd>256700000002</dd></div>
+          <div><dt>Reference Number</dt><dd>DEMO001</dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <nav class="frame bottom-nav" aria-label="Primary">
+      <a href="#home"><span><svg class="icon"><use href="#i-home"/></svg></span>Home</a>
+      <a href="#products"><span><svg class="icon"><use href="#i-products"/></svg></span>Products</a>
+      <a href="#profile"><span><svg class="icon"><use href="#i-profile"/></svg></span>Profile</a>
+    </nav>
+  </footer>
+
+  <template id="transaction">
+    <li>
+      <svg class="icon"><use href="#i-transaction"/></svg>
+      <div><p class="subtle"></p><strong></strong></div>
+      <div class="transaction-value"><strong></strong><time></time></div>
+    </li>
+  </template>
+</body>
+</html>
