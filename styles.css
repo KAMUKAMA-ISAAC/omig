@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #101310;
+  background: #f0f0f0;
+  --green: #3b7835;
+  --muted: #747474;
+  --border: #d5d5d5;
+  --frame-width: 1056px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; min-height: 100dvh; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+[hidden] { display: none !important; }
+p, h1, h2, dl, dd { margin: 0; }
+.icon-library { display: none; }
+.icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.frame { width: min(100%, var(--frame-width)); margin-inline: auto; }
+.green { color: var(--green); }
+.subtle { color: var(--muted); }
+.card { background: #fff; }
+
+.topbar { background: #fff; }
+.topbar-inner { height: 117px; padding: 0 12px 12px; display: flex; align-items: end; position: relative; }
+.demo-label { position: absolute; top: 25px; left: 20px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.icon-button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; background: transparent; padding: 0; }
+.menu-panel { position: absolute; z-index: 2; top: calc(100% - 7px); left: 12px; display: grid; min-width: 132px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; box-shadow: 0 3px 12px #0002; overflow: hidden; }
+.menu-panel a { padding: 10px 15px; font-size: 14px; }
+.menu-panel a:hover { background: #e6f2e3; }
+.fund-back .icon { transform: rotate(180deg); }
+.fund-title { position: absolute; inset: auto 48px 21px; text-align: center; font-size: 14px; font-weight: 700; }
+body[data-view="fund"], body[data-view="fund"] .topbar { background: #fbf5fc; }
+body[data-view="fund"] .main-content { padding-bottom: 16px; }
+
+.main-content { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+.home-page { padding: 5px 10px 12px; }
+.portfolio { margin-inline: 4px; min-height: 114px; border-radius: 14px; padding: 17px 17px 18px; box-shadow: 0 1px 2px #0004; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; }
+.balance-row { display: flex; justify-content: space-between; align-items: end; }
+.balance-label { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.balance { font-size: 16px; font-weight: 700; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+.section-heading h1, .section-heading h2, .profile-page h1, .profile-page h2 { font-size: 12px; }
+.section-heading a { color: var(--green); font-size: 11px; font-weight: 600; }
+.investments { margin-top: 33px; }
+.investment-card { display: flex; position: relative; flex-direction: column; align-items: start; gap: 2px; width: min(77%, 410px); min-height: 156px; margin-inline: auto; padding: 11px 13px 15px; border-radius: 14px; box-shadow: 0 1px 2px #0004; font-size: 12px; }
+.investment-card:hover { box-shadow: 0 2px 5px #0004; }
+.wallet-icon { width: 40px; height: 40px; margin-bottom: 4px; }
+.investment-arrow { position: absolute; top: 10px; right: 11px; width: 19px; height: 19px; }
+.masked-total { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+.masked-total .icon { width: 11px; height: 11px; color: #101310; }
+.account { margin-top: 9px; font-size: 11px; }
+.transact { width: 100%; min-height: 40px; margin-top: 32px; border: 0; border-radius: 24px; padding: 0 25px; display: flex; justify-content: space-between; align-items: center; background: #3e8d34; color: #fff; box-shadow: 0 1px 2px #0004; font-size: 12px; font-weight: 600; }
+.transact .icon { width: 22px; height: 22px; }
+.transact:active { background: #367a2e; }
+.transactions { margin-top: 36px; }
+.transaction-list { list-style: none; margin: 0 4px; padding: 0 16px 8px; border-radius: 17px; }
+.transaction-list li { display: grid; grid-template-columns: 25px minmax(0, 1fr) auto; align-items: center; gap: 15px; min-height: 74px; padding: 9px 9px 9px 0; }
+.transaction-list li + li { border-top: 1px solid var(--border); }
+.transaction-list li:last-child { border-bottom: 1px solid var(--border); }
+.transaction-list p, .transaction-list time { font-size: 12px; }
+.transaction-list strong { display: block; font-size: 16px; }
+.transaction-value time { display: block; color: var(--muted); }
+
+.profile-page { padding: 7px 20px 0; }
+.profile-page section + section { margin-top: 22px; }
+.profile-card { margin-top: 21px; border-radius: 21px; padding: 12px 20px; }
+.profile-page section:first-child .profile-card { margin-top: 42px; }
+.profile-card > div { min-height: 59px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 5px 0; }
+.profile-card > div + div { border-top: 1px solid var(--border); }
+.profile-card dt { color: var(--muted); font-size: 10px; }
+.profile-card dd { font-size: 12px; overflow-wrap: anywhere; }
+
+.details-page { padding: 14px 16px; }
+.details-page h1 { margin: 4px 0 16px; font-size: 17px; }
+.back-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; color: var(--green); font-size: 12px; font-weight: 600; }
+.back-link .icon { width: 18px; height: 18px; }
+.fund-page { padding: 14px 10px 0; }
+.chart-card { margin-inline: 4px; min-height: 354px; display: flex; flex-direction: column; padding: 11px 10px 6px; border-radius: 16px; box-shadow: 0 1px 2px #0004; }
+.chart-card h1 { font-size: 12px; }
+.fund-total { font-size: 13px; font-weight: 600; margin-top: 3px; }
+.chart-card .account { margin-top: 12px; }
+.chart-card canvas { display: block; width: 100%; height: 201px; margin-top: auto; }
+.fund-action { min-height: 41px; border: 0; border-radius: 24px; color: #fff; padding: 0 24px; font-size: 12px; font-weight: 600; box-shadow: 0 1px 2px #0004; }
+.fund-action:active { filter: brightness(.9); }
+.statement-action { width: 100%; margin-top: 25px; background: #554e78; }
+.fund-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 20px; }
+.fund-actions .fund-action { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.deposit-action { background: #3e8d34; }
+.withdraw-action { background: #e4343d; }
+.fund-history { margin-top: 22px; }
+.fund-history h2 { font-size: 12px; margin-bottom: 25px; }
+.products-page { padding: 14px 14px 0; }
+.product-grid { display: grid; gap: 8px; }
+.product-card { position: relative; min-height: 113px; display: flex; flex-direction: column; align-items: flex-start; padding: 14px 17px 15px; border: 0; border-radius: 14px; box-shadow: 0 1px 2px #0004; text-align: left; font-size: 12px; }
+.product-card .wallet-icon { color: #4b963e; margin-bottom: 6px; }
+.product-card .subtle { font-size: 11px; line-height: 1.35; margin-top: 10px; }
+.product-arrow { position: absolute; top: 15px; right: 15px; width: 19px; height: 19px; }
+.product-card:focus, .product-card:active { background: #e6f2e3; }
+
+.bottom-bar { position: fixed; inset: auto 0 0; background: #fff; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -1px 4px #0001; }
+.bottom-nav { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 7px; min-height: 101px; }
+.bottom-nav a { display: flex; align-items: center; align-self: start; flex-direction: column; gap: 2px; padding-bottom: 7px; font-size: 11px; }
+.bottom-nav a span { display: grid; place-items: center; width: 71px; height: 36px; border-radius: 22px; }
+.bottom-nav a[aria-current="page"] { font-size: 12px; font-weight: 700; }
+.bottom-nav a[aria-current="page"] span { background: #d8efd4; }
+.bottom-nav .icon { width: 21px; height: 21px; }
+
+@media (max-width: 350px) {
+  .transaction-list li { gap: 6px; padding-right: 0; }
+  .transaction-list strong { font-size: 14px; }
+  .transaction-list p { font-size: 10px; }
+}
+
+@media (min-width: 700px) {
+  .topbar-inner { height: 98px; padding-inline: 24px; }
+  .demo-label { left: 25px; }
+  .home-page, .details-page, .profile-page, .fund-page, .products-page { padding-inline: 24px; padding-top: 22px; }
+  .portfolio, .transaction-list { margin-inline: 0; }
+  .portfolio { padding-inline: 22px; }
+  .section-heading h1, .section-heading h2, .profile-page h1, .profile-page h2 { font-size: 14px; }
+  .investments { margin-top: 26px; }
+  .investment-card { width: min(100%, 410px); margin-inline: 0; }
+  .transact { margin-top: 24px; }
+  .transactions { margin-top: 28px; }
+  .profile-page { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .profile-page section + section { margin-top: 0; }
+  .profile-page section:first-child .profile-card { margin-top: 21px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .product-card { min-height: 130px; }
+  .bottom-nav { min-height: 71px; }
+  .main-content { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
